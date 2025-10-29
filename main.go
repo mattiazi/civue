@@ -116,10 +116,9 @@ Rispondi conciso con bullet point e un frammento di codice o comando utile.`, cv
 	})
 }
 
-
 /**
 * Fetch CVE da cve.circl.lu API
-*/
+ */
 func fetchCVESummary(cveID string) string {
 	ctx, cancel := context.WithTimeout(context.Background(), 6*time.Second)
 	defer cancel()
@@ -190,7 +189,7 @@ func askLLM(prompt string) string {
 	rt := time.Since(start)
 	if err != nil {
 		log.Printf("[LLM] ERRORE HTTP: %v (durata=%s)", err, rt)
-		return "Errore chiamando il modello. Riprova più tardi. "+err.Error()
+		return "Errore chiamando il modello. Riprova più tardi. " + err.Error()
 	}
 	defer resp.Body.Close()
 
@@ -217,7 +216,7 @@ func askLLM(prompt string) string {
 		return "Errore nel parsing della risposta del modello."
 	}
 	if len(out.Choices) == 0 {
-		log.Printf("[LLM] Nessuna choice nella risposta."). // should not happen. But API changes happened here in the past
+		log.Printf("[LLM] Nessuna choice nella risposta.") // should not happen. But API changes happened here in the past
 		return "Nessuna risposta dal modello."
 	}
 	return out.Choices[0].Message.Content
