@@ -32,7 +32,7 @@ type remediateResponse struct {
 func (h *Handler) Routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /remediations", h.remediate)
-	mux.HandleFunc("GET /healthz", h.health)
+	mux.HandleFunc("GET /health", h.health)
 	return mux
 }
 

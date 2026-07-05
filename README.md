@@ -44,7 +44,7 @@ Risposta:
 }
 ```
 
-`GET /healthz` restituisce `200`.
+`GET /health` restituisce `200`.
 
 ## Configurazione
 
